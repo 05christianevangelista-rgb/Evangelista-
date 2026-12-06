@@ -1,0 +1,341 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>SANTO DOMINGO</title>
+
+<link rel="icon" href="sdhs.jpg" type="image/x-icon">
+
+<style>
+header, footer {
+    background-color: lightblue;
+    color: violet;
+    text-align: center;
+    padding: 15px;
+}
+
+h1 {
+    text-align: center;
+}
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: yellow;
+}
+
+li {
+    float: left;
+}
+
+li a, .dropbtn {
+    display: inline-block;
+    color: black;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+li a:hover, .dropdown:hover .dropbtn {
+    background-color: red;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: yellow;
+    min-width: 90px;
+    z-index: 10;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+}
+
+.dropdown-content a:hover {
+    background-color: red;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.container {
+    display: flex;
+    min-height: 400px;
+    width: 100%;
+}
+
+nav.sidebar {
+    width: 150px;
+    flex-shrink: 0;
+    background: #e6e6e6;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+nav.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: yellow;
+}
+
+nav.sidebar li {
+    float: none;
+    margin-bottom: 12px;
+}
+
+nav.sidebar a {
+    text-decoration: none;
+    color: #003366;
+    font-weight: bold;
+    cursor: pointer;
+    display: block;
+}
+
+main#content {
+    flex: 1;
+    min-width: 0;
+    padding: 20px;
+    background: lightgrey;
+    overflow-y: auto;
+}
+
+.question {
+    margin-bottom: 20px;
+}
+
+.quiz-submit {
+    display: block;
+    position: static;
+    float: none;
+    clear: both;
+    width: auto;
+    padding: 7px 14px;
+    font-size: 13px;
+    margin: 15px 0;
+    background-color: #4169e1;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.correct {
+    color: green;
+    font-weight: bold;
+}
+
+.wrong {
+    color: red;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>SANTO DOMINGO INTEGRATED HIGHSCHOOL</h1>
+<h2>Brgy. Santo Domingo, Santa Rosa city.</h2>
+<p>Santo Domingo Santa Rosa</p>
+</header>
+
+<ul>
+<li><a href="Website1.html">Home</a></li>
+
+<li><a href="2.html">Guide</a></li>
+
+<li><a href="3.html">Content</a></li>
+
+<li><a href="Info.html">Information</a></li>
+
+<li class="dropdown">
+<a href="javascript:void(0)" class="dropbtn">Activities</a>
+<div class="dropdown-content">
+<a href="active1.html">Activity 1</a>
+<a href="active2.html">Activity 2</a>
+<a href="active3.html">Activity 3</a>
+</div>
+</li>
+
+<li><a href="assessment.html">Assessments</a></li>
+
+<li><a href="enrichment.html">Enrichment Activities</a></li>
+
+<li><a href="4.html">About</a></li>
+</ul>
+
+<div class="container">
+
+<nav class="sidebar">
+<ul>
+<li><a onclick="loadContent('mission')">Performance standard</a></li>
+<li><a onclick="loadContent('vision')">Content standard</a></li>
+<li><a onclick="loadContent('corevalues')">Learning Competencies</a></li>
+<li><a onclick="loadContent('philosophy')">Reference</a></li>
+</ul>
+</nav>
+
+<main id="content">
+
+<h2>Activity 1</h2>
+<div id="activity1"></div>
+
+<button type="button" class="quiz-submit" onclick="submitActivity1()">
+SUBMIT ACTIVITY 1
+</button>
+
+<div id="result1"></div>
+
+</main>
+</div>
+
+<footer>
+<p>&copy; Batang Santo Likas na mabait at aktibo! -10-Halcon</p>
+</footer>
+
+<script>
+const activity1 = [
+{
+q: "What does ICT stand for?",
+options: [
+"Information and Communications Technology",
+"Internet Computer Technology",
+"International Communication Tool",
+"Information Coding Technique"
+],
+answer: 0
+},
+{
+q: "Which of the following is an example of ICT?",
+options: ["Computer", "Chair", "Table", "Notebook"],
+answer: 0
+},
+{
+q: "What is the main purpose of ICT?",
+options: [
+"To communicate and process information",
+"To cook food",
+"To build houses",
+"To wash clothes"
+],
+answer: 0
+}
+];
+
+function displayActivity1() {
+let container = document.getElementById("activity1");
+container.innerHTML = "";
+
+activity1.forEach((item, index) => {
+let html = `
+<div class="question">
+<p><b>${index + 1}. ${item.q}</b></p>`;
+
+item.options.forEach((option, i) => {
+html += `
+<label>
+<input type="radio" name="a1_${index}" value="${i}">
+${option}
+</label><br>`;
+});
+
+html += `<p id="f1_${index}"></p></div>`;
+container.innerHTML += html;
+});
+}
+
+function submitActivity1() {
+let score = 0;
+
+activity1.forEach((item, index) => {
+let selected = document.querySelector(
+`input[name="a1_${index}"]:checked`
+);
+
+let feedback = document.getElementById(`f1_${index}`);
+
+if (selected && Number(selected.value) === item.answer) {
+score++;
+feedback.innerHTML = "TAMA!";
+feedback.className = "correct";
+} else {
+feedback.innerHTML =
+"MALI! Correct Answer: " + item.options[item.answer];
+feedback.className = "wrong";
+}
+});
+
+document.getElementById("result1").innerHTML = `
+<h3>QUIZ RESULT</h3>
+<h2>${score} / 3</h2>
+<p>Correct: ${score}</p>
+<p>Wrong: ${3 - score}</p>
+<p>Score: ${Math.round(score / 3 * 100)}%</p>`;
+}
+
+function loadQuiz(activity) {
+if (activity === "activity1") {
+document.getElementById("content").innerHTML = `
+<h2>Activity 1</h2>
+<div id="activity1"></div>
+<button type="button" class="quiz-submit" onclick="submitActivity1()">
+SUBMIT ACTIVITY 1
+</button>
+<div id="result1"></div>`;
+displayActivity1();
+}
+
+else if (activity === "activity2") {
+document.getElementById("content").innerHTML =
+"<h2>Activity 2</h2><p>Activity 2 quiz will be added here.</p>";
+}
+
+else if (activity === "activity3") {
+document.getElementById("content").innerHTML =
+"<h2>Activity 3</h2><p>Activity 3 quiz will be added here.</p>";
+}
+}
+
+function loadContent(section) {
+const content = document.getElementById("content");
+
+if (section === "mission") {
+content.innerHTML = `
+<h2>Performance standard</h2>
+<p>The learners create vectorized drawing and simple animation video clip.</p>`;
+}
+
+else if (section === "vision") {
+content.innerHTML = `
+<h2>Content Standard</h2>
+<p>Demonstrate an understanding of the digitizing, enhancing, and vectorizing human face using illustration software.</p>`;
+}
+
+else if (section === "corevalues") {
+content.innerHTML = `
+<h2>Learning Competencies</h2>
+<p>1. Navigate illustration software</p>`;
+}
+
+else if (section === "philosophy") {
+content.innerHTML = `
+<h2>Reference</h2>
+<p>Reference 1<br>Reference 2<br>Reference 3</p>`;
+}
+}
+
+displayActivity1();
+</script>
+
+</body>
+</html>
